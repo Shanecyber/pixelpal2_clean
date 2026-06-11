@@ -1,0 +1,235 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #0b1020;
+  color: #fff;
+}
+
+.app {
+  position: relative;
+  width: 800px;
+  margin: 40px auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: #111827;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.mascot-area {
+  position: relative;
+  height: 260px;
+  margin-bottom: 24px;
+}
+
+/* PixelPal container */
+#pixelpal-3d {
+  position: absolute;
+  width: 160px;
+  height: 200px;
+  left: 80px;
+  top: 40px;
+  transform-origin: center bottom;
+}
+
+/* Shadow */
+#pixelpal-3d .shadow {
+  position: absolute;
+  width: 120px;
+  height: 24px;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.4), transparent);
+  bottom: 0;
+  left: 20px;
+  filter: blur(4px);
+}
+
+/* Body container */
+.cat-body {
+  position: absolute;
+  width: 140px;
+  height: 180px;
+  left: 10px;
+  bottom: 20px;
+}
+
+/* Head */
+.cat-head {
+  position: absolute;
+  width: 110px;
+  height: 90px;
+  left: 15px;
+  top: 0;
+  background: linear-gradient(145deg, #ffffff, #d9d9d9);
+  border-radius: 55px 55px 45px 45px;
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Ears */
+.ear {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(145deg, #ffffff, #d9d9d9);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  top: -18px;
+}
+
+.ear.left {
+  left: 4px;
+}
+
+.ear.right {
+  right: 4px;
+}
+
+/* Face */
+.face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.eye {
+  position: absolute;
+  width: 12px;
+  height: 16px;
+  background: #1f2933;
+  border-radius: 50%;
+  top: 32px;
+}
+
+.eye.left {
+  left: 28px;
+}
+
+.eye.right {
+  right: 28px;
+}
+
+.mouth {
+  position: absolute;
+  width: 26px;
+  height: 18px;
+  border-radius: 0 0 18px 18px;
+  border-bottom: 3px solid #1f2933;
+  border-left: 3px solid #1f2933;
+  border-right: 3px solid #1f2933;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Headphones */
+.headphones .band {
+  position: absolute;
+  width: 120px;
+  height: 26px;
+  border-radius: 999px;
+  border: 6px solid #2d3748;
+  border-bottom: none;
+  top: -10px;
+  left: -5px;
+}
+
+.headphones .pad {
+  position: absolute;
+  width: 26px;
+  height: 40px;
+  background: #2d3748;
+  border-radius: 12px;
+  top: 18px;
+}
+
+.headphones .pad.left {
+  left: -8px;
+}
+
+.headphones .pad.right {
+  right: -8px;
+}
+
+/* Torso */
+.torso {
+  position: absolute;
+  width: 90px;
+  height: 70px;
+  left: 25px;
+  top: 78px;
+  background: linear-gradient(145deg, #ffffff, #d9d9d9);
+  border-radius: 45px;
+}
+
+.belly {
+  position: absolute;
+  width: 52px;
+  height: 40px;
+  background: #f5f5f5;
+  border-radius: 50%;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+}
+
+/* Paws */
+.paw {
+  position: absolute;
+  width: 22px;
+  height: 18px;
+  background: #f5f5f5;
+  border-radius: 999px;
+  bottom: -6px;
+}
+
+.paw.left {
+  left: 12px;
+}
+
+.paw.right {
+  right: 12px;
+}
+
+/* Tail */
+.tail {
+  position: absolute;
+  width: 60px;
+  height: 18px;
+  background: linear-gradient(145deg, #ffffff, #d9d9d9);
+  border-radius: 999px;
+  right: -30px;
+  top: 110px;
+  transform-origin: left center;
+}
+
+/* Idle breathing */
+#pixelpal-3d.idle {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Walking animation */
+#pixelpal-3d.walking {
+  animation: walk-bob 0.6s ease-in-out infinite;
+}
+
+@keyframes walk-bob {
+  0% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(1.5deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-4px) rotate(-1.5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Tail wag */
+#pixelpal-3d.walking .tail {
+  animation: tail-wag 0.6s ease-in-out infinite;
+}
+
+@keyframes tail-wag {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(8deg); }
+  100% { transform: rotate(0deg); }
+}
